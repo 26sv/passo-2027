@@ -1,19 +1,29 @@
-# Passo · Obiettivi 2027
+# Vamos 2027
 
-Planner in italiano per un piccolo gruppo di amici. Il progetto include l’interfaccia già compilata, il server, i sorgenti e i test. Per farlo funzionare basta Node.js 24. Non servono chiavi API, un account esterno o un servizio database separato.
+Planner in italiano, pronto per l’uso sul Mac con Node.js 24. I file compilati sono in `dist`. Non occorre installare dipendenze per avviare il planner.
 
-## Prova sul Mac
+## Piano personale sul Mac
 
-1. Apri un terminale nella cartella che contiene questo file.
-2. Controlla la versione con `node -v`. Usa Node.js 24.
-3. Esegui `npm start` e apri [Passo sul tuo computer](http://127.0.0.1:3000).
-4. Premi la freccia sulla foto per esplorare l’esempio senza registrarti. Per provare il gruppo, crea un profilo e apri il link d’invito in una finestra privata. Per arrestare il server premi Ctrl+C.
+1. Fai doppio clic su **Avvia Vamos 2027.command** oppure esegui `npm run personal` nella cartella del progetto.
+2. Apri [Vamos 2027 sul Mac](http://127.0.0.1:3027) se il browser non si apre automaticamente. Lascia aperta la finestra del terminale. Per fermare il programma premi Ctrl+C.
+3. Al primo utilizzo scegli un nickname e una password di almeno 8 caratteri. Premi **Crea il piano**. Non esiste una password predefinita. Scegli una password lunga e unica e conservala, perché non è recuperabile.
+4. Per rientrare usa **Accedi** nello stesso browser, allo stesso indirizzo, con lo stesso nickname e la stessa password. Per uscire seleziona la tua iniziale, poi **Esci dal profilo**. Ricaricando la pagina si chiude la sessione.
 
-Il comando avvia la versione già pronta in `dist`. Il server gestisce i profili anche durante le prove locali. Per tenere separati i dati di prova puoi avviarlo con `DATA_DIR=./prove npm start`. Evita di caricare online la cartella di prova.
+Questa modalità salva gli obiettivi e le note in IndexedDB nel browser, cifrati con AES-GCM e una chiave derivata dalla password con PBKDF2. Il nickname resta visibile. Se cancelli i dati del sito o chiudi una finestra privata puoi perdere il piano. I piani personali non si sincronizzano tra dispositivi, browser o indirizzi diversi. Il PDF è una copia leggibile, non un file di ripristino.
 
-## Pubblicazione a cura tua
+## GitHub Pages
 
-Scegli un servizio che esegua un processo Node.js 24 con **disco persistente**, oppure un server con Docker. L’app usa percorsi assoluti alla radice del dominio. Un hosting esclusivamente statico non esegue le API dei gruppi.
+La cartella `dist` contiene la versione personale. Il workflow `.github/workflows/pages.yml` la pubblica su Pages con un push su `main` o un avvio manuale. Un aggiornamento solo sul Mac lascia il sito online invariato. Per provarla usa il comando locale indicato sopra, perché aprire direttamente il file HTML non avvia i moduli del planner.
+
+## Gruppi con server Node.js
+
+Con `npm start` si apre il servizio di gruppo su [http://127.0.0.1:3000](http://127.0.0.1:3000). Crea un gruppo con un PIN di sei cifre oppure scegli **Unisciti** con il codice ricevuto. **Accedi** serve a rientrare. I profili di gruppo sono separati dai piani personali. Il database precedente viene riutilizzato.
+
+Per il funzionamento fra dispositivi serve un server condiviso. GitHub Pages distribuisce solo file statici e non esegue le API dei gruppi.
+
+## Pubblicazione della versione di gruppo
+
+Scegli un servizio che esegua un processo Node.js 24 con **disco persistente**, oppure un server con Docker.
 
 - Carica il progetto con `dist` inclusa. Imposta il comando di avvio `node server.mjs`. Non occorre una fase di compilazione.
 - Configura **HTTPS** sul servizio o sul reverse proxy. Imposta `NODE_ENV=production` per attivare i cookie Secure.
@@ -23,11 +33,11 @@ Scegli un servizio che esegua un processo Node.js 24 con **disco persistente**, 
 - Se usi Docker, il Dockerfile incluso parte dal frontend già compilato. Il volume è `/data` e la porta interna è 3000. Dietro un proxy HTTPS sullo stesso server puoi usare i comandi seguenti.
 
 ```sh
-docker build -t passo-2027 .
-docker run -d --name passo --restart unless-stopped -p 127.0.0.1:3000:3000 -v passo-dati:/data passo-2027
+docker build -t vamos-2027 .
+docker run -d --name vamos --restart unless-stopped -p 127.0.0.1:3000:3000 -v passo-dati:/data vamos-2027
 ```
 
-## Ingresso e privacy
+## Ingresso e privacy nei gruppi
 
 - Chi crea il gruppo sceglie un nome, un nickname e un PIN di sei cifre. Nella scheda Gruppo trova il codice e il link da condividere. Il codice resta valido e chi lo riceve può entrare. Condividilo solo con le persone invitate.
 - Per un nuovo profilo seleziona **Unisciti**. Per rientrare da un altro telefono seleziona **Accedi** e usa codice, nickname e PIN. Il PIN viene conservato come hash scrypt con sale casuale. Non è previsto il recupero automatico. Evita di riutilizzare PIN importanti.
@@ -38,7 +48,17 @@ docker run -d --name passo --restart unless-stopped -p 127.0.0.1:3000:3000 -v pa
 
 ## Il piano personale
 
-Il questionario propone un piano con regole locali. Le date devono cadere nel 2027. Seleziona un esempio per precompilare i campi oppure scrivi il tuo obiettivo.
+Dopo la registrazione o con **Nuovo obiettivo**, scegli fino a tre aree e una priorità. Scrivi un desiderio o tocca un esempio. Vamos propone un percorso con regole locali basate su parole chiave. Puoi cambiare il tipo di obiettivo suggerito. Con **Più tardi** torni al piano e puoi riprendere da **Nuovo obiettivo** finché resti nella stessa pagina e nello stesso profilo. Le risposte non salvate si perdono al ricaricamento.
+
+- Per le abitudini scegli azione, durata, giorni e fascia oraria. Ogni sessione è un passo. La fascia oraria appare nel testo, anche negli appuntamenti giornalieri esportati.
+- Per i traguardi scegli un totale e una scadenza. Ad esempio, 1.200 € in un anno diventano 12 versamenti da 100 €.
+- Per gli eventi scegli la data finale e l’inizio dei preparativi. Verifica le tappe suggerite, soprattutto se il tempo disponibile è breve.
+
+Prima del salvataggio puoi ricalibrare durata o quantità, modificare le singole tappe e personalizzare il consiglio nelle note. Dopo 28 giorni, se ci sono passi ancora da fare da oggi in avanti, sulla scheda compare **Revisione**. Conferma il ritmo o modifica le tappe future. Per le sessioni guidate in minuti viene proposta una variazione del 20% arrotondata per eccesso. I passi già completati e le date passate vengono conservati.
+
+### Inserimento manuale
+
+Scegli **Ho già un piano** per usare la procedura breve. Tutte le date devono cadere nel 2027.
 
 - **Evento singolo** per scegliere una data precisa, come una visita a Lisbona.
 - **Abitudine** per impostare il primo e l’ultimo impegno settimanale. Con due valori uguali il ritmo resta costante. Le scadenze sono distribuite nel periodo, con l’ultima alla data scelta.
@@ -52,6 +72,7 @@ Controlla il piano proposto. Puoi cambiare manualmente le date e i testi delle t
 
 - `src/main.jsx` contiene le schermate React. `src/style.css` contiene gli stili per smartphone e desktop.
 - `src/plan.mjs` calcola le tappe, verifica le date e genera i file .ics. `src/pdf.js` crea il documento nel browser.
+- `src/personal.js` apre e salva i piani personali nel browser. Il frontend statico usa questa modalità senza chiamare le API di gruppo.
 - `server.mjs` serve i file compilati e gestisce le API e il database SQLite. In locale crea `data/passo.sqlite`.
 - `npm ci --include=dev` installa gli strumenti di sviluppo. Esegui `npm run build` dopo aver cambiato il frontend. Riavvia Node dopo le modifiche al server.
 - `npm test` controlla il piano e avvia un server locale temporaneo per testare un gruppo di 20 profili. Non modifica il database dell’app.

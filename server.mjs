@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process'
 import { createServer } from 'node:http'
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, scrypt, timingSafeEqual, createHash } from 'node:crypto'
@@ -8,9 +9,10 @@ import { resolve, extname, dirname } from 'node:path'
 import { validDate } from './src/plan.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
+const personal = process.argv.includes('--personal')
 const dir = resolve(process.env.DATA_DIR || root + '/data')
-mkdirSync(dir, { recursive: true, mode: 0o700 })
-const db = new DatabaseSync(dir + '/passo.sqlite')
+if (!personal) mkdirSync(dir, { recursive: true, mode: 0o700 })
+const db = new DatabaseSync(personal ? ':memory:' : dir + '/passo.sqlite')
 db.exec(`
 PRAGMA foreign_keys=ON;
 PRAGMA journal_mode=WAL;
@@ -29,7 +31,9 @@ function requireThat(ok, msg = 'Controlla i dati inseriti.', status = 400) {
   if (!ok) throw Object.assign(new Error(msg), { status })
 }
 function str(s, max, min = 1) {
-  requireThat(typeof s === 'string' && s.trim().length >= min && s.length <= max && !s.includes('\0'))
+  requireThat(
+    typeof s === 'string' && s.trim().length >= min && s.length <= max && !s.includes('\0'),
+  )
   return s.trim()
 }
 function cleanGoal(g) {
@@ -42,11 +46,20 @@ function cleanGoal(g) {
   )
   const steps = g.steps
     .map((s) => {
-      requireThat(validDate(s?.date) && typeof s.done === 'boolean', 'Controlla date e passi del piano.')
+      requireThat(
+        validDate(s?.date) && typeof s.done === 'boolean',
+        'Controlla date e passi del piano.',
+      )
       return { date: s.date, text: str(s.text, 180), done: s.done }
     })
     .sort((a, b) => a.date.localeCompare(b.date))
-  return { kind: g.kind, title, note, steps }
+  return {
+    kind: g.kind,
+    title,
+    note,
+    steps,
+    ...(validDate(g.reviewFrom) ? { reviewFrom: g.reviewFrom } : {}),
+  }
 }
 function state(u) {
   const group = get('SELECT name FROM groups WHERE code=?', u.code).name
@@ -64,7 +77,8 @@ function state(u) {
 const buckets = new Map()
 function limit(key, max, ms = 900000) {
   const now = Date.now()
-  if (!buckets.has(key) || buckets.get(key).end <= now) buckets.set(key, { count: 0, end: now + ms })
+  if (!buckets.has(key) || buckets.get(key).end <= now)
+    buckets.set(key, { count: 0, end: now + ms })
   requireThat(++buckets.get(key).count <= max, 'Troppi tentativi. Riprova tra qualche minuto.', 429)
 }
 setInterval(() => {
@@ -109,11 +123,20 @@ async function api(req, res, path) {
     limit(req.socket.remoteAddress, 180)
     const nick = str(body.nick, 24),
       norm = nick.normalize('NFKC').toLowerCase()
-    requireThat(typeof body.pin === 'string' && /^\d{6}$/.test(body.pin), 'Il PIN deve avere 6 cifre.')
-    const code = create ? randomBytes(5).toString('hex').toUpperCase() : str(body.code, 16).toUpperCase()
+    requireThat(
+      typeof body.pin === 'string' && /^\d{6}$/.test(body.pin),
+      'Il PIN deve avere 6 cifre.',
+    )
+    const code = create
+      ? randomBytes(5).toString('hex').toUpperCase()
+      : str(body.code, 16).toUpperCase()
     const name = create ? str(body.group, 40) : null
     if (!create)
-      requireThat(get('SELECT 1 FROM groups WHERE code=?', code), 'Codice di invito non valido.', 404)
+      requireThat(
+        get('SELECT 1 FROM groups WHERE code=?', code),
+        'Codice di invito non valido.',
+        404,
+      )
     let uid
     if (path === '/api/login') {
       limit('user:' + code + norm, 12)
@@ -210,6 +233,7 @@ createServer(async (req, res) => {
   try {
     const path = req.url.split('?')[0]
     if (path.startsWith('/api/')) {
+      requireThat(!personal, 'Modalità personale.', 404)
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       res.end(JSON.stringify(await api(req, res, path)))
     } else {
@@ -222,6 +246,11 @@ createServer(async (req, res) => {
       } catch {
         requireThat(false, 'File non trovato.', 404)
       }
+      // A static copy always uses the personal planner. Only this server provides group APIs.
+      if (file === '/index.html' && !personal)
+        data = data
+          .toString('utf8')
+          .replace('<html lang="it">', '<html lang="it" data-mode="groups">')
       res.setHeader('Content-Type', type)
       if (type.startsWith('image/') || type.startsWith('font/'))
         res.setHeader('Cache-Control', 'public,max-age=86400')
@@ -233,5 +262,11 @@ createServer(async (req, res) => {
     res.end(JSON.stringify({ error: e.status ? e.message : 'Errore del server. Riprova.' }))
   }
 }).listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', function () {
-  console.log('Passo pronto sulla porta ' + this.address().port)
+  const port = this.address().port
+  console.log('Vamos 2027 pronto sulla porta ' + port)
+  if (personal) {
+    const url = 'http://127.0.0.1:' + port
+    console.log(url)
+    if (process.argv.includes('--open') && process.platform === 'darwin') execFile('open', [url])
+  }
 })

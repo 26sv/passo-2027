@@ -5,7 +5,7 @@ const font = 'node_modules/@fontsource-variable/instrument-sans/'
 copyFileSync(font + 'files/instrument-sans-latin-wght-normal.woff2', 'dist/sans.woff2')
 const result = await build({
   entryPoints: { app: 'src/main.jsx' },
-  external: ['/sans.woff2', '/vetta.webp'],
+  external: ['./sans.woff2', './vetta.webp'],
   bundle: true,
   format: 'esm',
   splitting: true,

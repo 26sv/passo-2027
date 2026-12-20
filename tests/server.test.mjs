@@ -34,7 +34,12 @@ test('Gruppo di 20 persone, privacy, accesso e aggiornamenti concorrenti', async
     assert.equal(res.status, status)
     return { data: await res.json(), cookie: res.headers.get('set-cookie')?.split(';')[0] }
   }
-  const owner = await call('create', { group: 'Prova', nick: 'Lia', pin: '165432' })
+  const home = await fetch(new URL('/', url))
+  assert.match(await home.text(), /data-mode="groups"/)
+  for (const pin of ['12345', '12ab56', '1234567']) {
+    await call('create', { group: 'Test', nick: 'Lia', pin }, '', 'POST', 400)
+  }
+  const owner = await call('create', { group: 'Prova', nick: 'Lia', pin: '015432' })
   const code = owner.data.code
   const members = await Promise.all(
     Array.from({ length: 19 }, (_, i) => call('join', { code, nick: 'Amico' + i, pin: '523469' })),
@@ -59,12 +64,12 @@ test('Gruppo di 20 persone, privacy, accesso e aggiornamenti concorrenti', async
   const shared = await me(friend)
   assert.equal(shared.members[0].goals[0].done, 1)
   assert(!/Nota privata|Dettaglio|2027-04-04/.test(JSON.stringify(shared)))
-  const other = await call('create', { group: 'Prova', nick: 'Lia', pin: '165432' })
+  const other = await call('create', { group: 'Prova', nick: 'Lia', pin: '015432' })
   assert.equal(other.data.members.length, 1)
   await call('logout', {}, owner.cookie)
   assert.equal(await me(owner.cookie), null)
   await call('login', { nick: 'Lia', code, pin: '000001' }, '', 'POST', 401)
-  const again = await call('login', { nick: 'lia', code, pin: '165432' })
+  const again = await call('login', { nick: 'lia', code, pin: '015432' })
   assert.equal(again.data.goals[0].note, 'Nota privata')
   await call(path, { rev: 2 }, again.cookie, 'DELETE')
   assert.equal((await me(friend)).members[0].goals.length, 0)

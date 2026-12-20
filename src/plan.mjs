@@ -31,7 +31,7 @@ export const percent = (n, total) => (total ? Math.round((n * 100) / total) : 0)
 
 // Spread check-ins evenly so a partial week does not compress the first step.
 // For small totals, use fewer check-ins, always including the deadline.
-export function plan({ kind, title, start, end, unit, low, high, action }) {
+export function plan({ kind, title, start, end, unit, low, high, action, monthlyTarget = false }) {
   if (!validDate(end)) throw Error('Scegli una data nel 2027.')
   if (kind === 'once') return [{ date: end, text: title.trim(), done: false }]
   if (!validDate(start) || start > end)
@@ -45,9 +45,9 @@ export function plan({ kind, title, start, end, unit, low, high, action }) {
     throw Error('Indica una quantità intera positiva e la sua unità di misura.')
   if (habit && (!Number.isInteger(base) || base < 1 || base > target))
     throw Error('Scegli un valore iniziale tra 1 e il traguardo settimanale.')
-  const n = habit ? weeks : Math.min(weeks, target)
   const startMonth = Number(start.slice(5, 7)),
     months = Number(end.slice(5, 7)) - startMonth + 1
+  const n = habit ? weeks : Math.min(monthlyTarget ? months : weeks, target)
   const monthly = !habit && n === months && start.endsWith('-01') && plus(end, 1).endsWith('-01')
   const singular = {
     libri: 'libro',
@@ -95,7 +95,7 @@ export function calendarFile(g, host) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Passo//2027//IT',
+    'PRODID:-//Vamos 2027//Planner//IT',
     ...g.steps.flatMap((s, i) => [
       'BEGIN:VEVENT',
       'UID:passo-' + g.id + '-' + i + '@' + host,

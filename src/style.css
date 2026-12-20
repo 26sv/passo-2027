@@ -1,21 +1,29 @@
 @font-face {
   font-family: Instrument;
-  src: url('/sans.woff2') format('woff2');
+  src: url('./sans.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
 :root {
-  --bg: #edf1ef;
-  --soft: #f1f4f3;
-  --muted: #58635f;
-  --accent: #fa582e;
+  --bg: #eaf3ef;
+  --soft: #edf4f1;
+  --muted: #475d59;
+  --ink: #16292a;
+  --mint: #bcead9;
+  --apricot: #ffd1b6;
+  --sky: #cbe6fa;
+  --lilac: #dacffb;
+  --butter: #ffecad;
+  --rose: #f7cfdc;
+  --complete: #276c5e;
+  --planned: #c6e2f5;
   --gap: 22px;
   --radius: 36px;
   font:
     16px Instrument,
     Arial,
     sans-serif;
-  color: #090b0a;
+  color: var(--ink);
   background: var(--bg);
   font-synthesis: none;
 }
@@ -68,7 +76,7 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 3px solid #ed6e42;
+  outline: 3px solid #366b65;
   outline-offset: 3px;
 }
 svg {
@@ -117,7 +125,7 @@ strong {
 }
 h1 span,
 h2 span {
-  color: #727c78;
+  color: #54726d;
   font-weight: 450;
 }
 .line,
@@ -150,7 +158,8 @@ header {
   align-items: center;
   gap: 10px;
   font-size: 32px;
-  letter-spacing: -0.043em;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
   font-weight: 650;
 }
 .logo img {
@@ -196,7 +205,7 @@ header {
 .primary,
 .avatar {
   color: white;
-  background: #060706;
+  background: var(--ink);
 }
 .primary svg {
   width: 23px;
@@ -220,7 +229,7 @@ header {
 .welcome {
   background:
     linear-gradient(180deg, transparent 36%, rgba(0, 20, 19, 0.09) 49%, rgba(0, 18, 18, 0.87)),
-    url('/vetta.webp') center 53% / cover;
+    url('./vetta.webp') center 53% / cover;
   color: white;
 }
 .cover {
@@ -250,11 +259,11 @@ header {
   padding: 0 17px;
   width: fit-content;
   color: black;
-  background: #ffffff75;
+  background: #ffecade8;
 }
 .badge svg {
   width: 19px;
-  color: #fa5026;
+  color: #ba532e;
 }
 .notch {
   --corner: 29px;
@@ -305,7 +314,7 @@ header {
 .glass {
   justify-content: space-between;
   padding: 10px;
-  background: #ffffff29;
+  background: #152c2c69;
   border-color: #ffffff68;
 }
 .glass button {
@@ -363,11 +372,6 @@ header {
   gap: 9px;
   color: #48504d;
 }
-.segments button[aria-pressed='true'],
-nav button[aria-pressed='true'] {
-  background: black;
-  color: white;
-}
 .segments svg {
   width: 19px;
 }
@@ -407,7 +411,7 @@ textarea,
 .input:focus-within,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #627e72;
+  outline: 2px solid #366b65;
   outline-offset: 1px;
 }
 .input:focus-within input {
@@ -423,7 +427,7 @@ textarea:focus-visible {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #69736f;
+  color: #50615f;
   opacity: 1;
 }
 input[type='date'] {
@@ -568,7 +572,7 @@ dialog::backdrop {
   border-radius: 10px;
 }
 .dots .on {
-  background: black;
+  background: var(--ink);
 }
 .editor form,
 .goal,
@@ -605,7 +609,7 @@ dialog::backdrop {
   gap: 15px;
 }
 .choices button[aria-pressed='true'] {
-  background: #090b0a;
+  background: var(--ink);
   color: white;
 }
 .choices button[aria-pressed='true'] small {
@@ -689,7 +693,7 @@ nav button {
 .summary .line {
   align-self: flex-start;
   border-radius: 30px;
-  background: #09161362;
+  background: #16292ab0;
   backdrop-filter: blur(14px);
   padding: 10px 16px;
 }
@@ -706,7 +710,7 @@ nav button {
 }
 .meter > div {
   height: 100%;
-  background: black;
+  background: var(--ink);
   border-radius: 9px;
   transition: width 0.35s;
 }
@@ -714,10 +718,10 @@ nav button {
   background: #ffffff55;
 }
 .summary .meter > div {
-  background: white;
+  background: var(--mint);
 }
 .invite.black {
-  background: #050605;
+  background: var(--ink);
 }
 .invite .line {
   justify-content: flex-start;
@@ -789,7 +793,7 @@ nav button {
   flex-shrink: 0;
 }
 .task[aria-pressed='true'] .check {
-  background: black;
+  background: var(--ink);
   color: white;
   border: none;
 }
@@ -833,13 +837,9 @@ nav button {
   margin: auto;
   position: relative;
 }
-.days button[aria-pressed='true'] {
-  background: black;
-  color: white;
-}
 .days i,
 .legend span:before {
-  background: #f66539;
+  background: #c3502b;
   width: 6px;
   height: 6px;
   border-radius: 100%;
@@ -850,7 +850,7 @@ nav button {
 }
 .days .done,
 .legend span + span:before {
-  background: #48a888;
+  background: #23725c;
 }
 .days .today {
   box-shadow: inset 0 0 0 1px;
@@ -869,6 +869,130 @@ nav button {
 .cal + .stack h3:first-letter {
   text-transform: uppercase;
 }
+::selection {
+  color: var(--ink);
+  background: var(--butter);
+}
+.logo img {
+  flex-shrink: 0;
+}
+.input,
+textarea,
+input {
+  caret-color: var(--complete);
+}
+.input:has([name='group']),
+.input:has([name='code']) {
+  background: #fff0e6;
+}
+.input:has([name='nick']) {
+  background: #e3f2fd;
+}
+.input:has([name='pin']),
+.input:has([name='password']) {
+  background: #f0ecfc;
+}
+.segments {
+  background: #e6f4ee;
+}
+.segments button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 650;
+}
+.entry .primary svg {
+  color: var(--mint);
+}
+.notch .black,
+.glass button:first-child .disc,
+.chips button:nth-child(4n + 1),
+.invite .pill:first-child {
+  background: var(--apricot);
+  color: var(--ink);
+}
+.glass button:nth-child(2) .disc,
+.chips button:nth-child(4n + 2),
+.invite .pill + .pill,
+.board header .circle {
+  background: var(--sky);
+}
+.glass button:nth-child(3) .disc,
+.chips button:nth-child(4n + 3) {
+  background: var(--mint);
+}
+.chips button:nth-child(4n),
+.board .avatar {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.board .member:nth-child(3n + 2) .avatar {
+  background: var(--rose);
+}
+.board .member:nth-child(3n) .avatar {
+  background: var(--butter);
+}
+nav button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--apricot);
+  font-weight: 650;
+}
+nav button:nth-child(2)[aria-pressed='true'] {
+  background: var(--sky);
+}
+nav button:nth-child(3)[aria-pressed='true'] {
+  background: var(--lilac);
+}
+.goal[data-kind='once'],
+.choices button:first-child[aria-pressed='false'] {
+  --tone: var(--sky);
+  background: #eff8ff;
+}
+.goal[data-kind='habit'],
+.choices button:nth-child(2)[aria-pressed='false'] {
+  --tone: var(--mint);
+  background: #f4fffa;
+}
+.goal[data-kind='total'],
+.choices button:nth-child(3)[aria-pressed='false'] {
+  --tone: var(--lilac);
+  background: #f7f5ff;
+}
+.goal .circle,
+.goal .pill,
+.goal .meter {
+  background: var(--tone);
+}
+.goal .task {
+  background: white;
+}
+.goal .meter > div,
+.member .meter > div,
+.task[aria-pressed='true'] .check {
+  background: var(--complete);
+}
+.task[aria-pressed='true'] {
+  background: #dff4e9;
+}
+.cal .circle,
+.cal + .stack .task[aria-pressed='false'] {
+  background: #e3f2fd;
+}
+.days button[aria-pressed='true'] {
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 700;
+}
+.days i:not(.done),
+.cal .legend span:first-child:before {
+  border-radius: 1px;
+}
+.days,
+.bars,
+.meter,
+.summary h2,
+.goal b {
+  font-variant-numeric: tabular-nums;
+}
 @media (hover: hover) {
   button:not(:disabled):hover {
     transform: translateY(-2px);
@@ -876,6 +1000,9 @@ nav button {
   button.black:hover,
   .primary:hover {
     background: #252b29;
+  }
+  .notch .black:hover {
+    background: var(--butter);
   }
   .glass button:hover .disc {
     transform: scale(1.08);
@@ -985,7 +1112,7 @@ nav button {
     padding: 0 4px;
   }
   .logo {
-    font-size: 25px;
+    font-size: clamp(19px, 5.9vw, 25px);
     gap: 7px;
   }
   .logo img {
@@ -998,6 +1125,7 @@ nav button {
   .help {
     width: 44px;
   }
+  .demoLabel,
   .help span {
     display: none;
   }
@@ -1020,7 +1148,7 @@ nav button {
     padding: 18px 20px;
     background-position: center 56%;
     background-image:
-      linear-gradient(180deg, transparent 26%, #03161114 50%, #001a18bd), url('/vetta.webp');
+      linear-gradient(180deg, transparent 26%, #03161114 50%, #001a18bd), url('./vetta.webp');
   }
   .notch {
     --corner: 20px;
@@ -1300,10 +1428,10 @@ nav button {
   margin: 12px 0 16px;
 }
 .chart .legend span:before {
-  background: black;
+  background: var(--complete);
 }
 .chart .legend span + span:before {
-  background: #dce4e0;
+  background: var(--planned);
 }
 .bars {
   display: grid;
@@ -1319,7 +1447,7 @@ nav button {
 }
 .bars button div {
   position: relative;
-  background: #e6ece9;
+  background: var(--planned);
   width: min(78%, 28px);
   border-radius: 20px;
   overflow: hidden;
@@ -1327,15 +1455,112 @@ nav button {
 .bars button div i {
   position: absolute;
   inset: auto 0 0;
-  background: black;
+  background: var(--complete);
   border-radius: 20px;
 }
 .bars button:disabled {
   opacity: 0.72;
 }
 .bars button:hover:not(:disabled) div {
-  background: #a5bbb2;
+  background: #94c4e7;
 }
 .bars button small {
   font-size: 12px;
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .board .logo {
+    font-size: 24px;
+  }
+  .board .logo img {
+    width: 40px;
+    height: 40px;
+  }
+  .board header .pill {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 380px) {
+  .logo img {
+    width: 33px;
+    height: 33px;
+  }
+  .entry .actions .pill,
+  .wizard header .pill {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .entry .actions .pill svg {
+    display: none;
+  }
+  .entry header,
+  .wizard header {
+    gap: 4px;
+    padding: 0;
+  }
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.picks button {
+  padding: 12px 16px;
+  border-radius: 20px;
+  min-height: 46px;
+  background: var(--soft);
+  font-size: 16px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.picks button:nth-child(4n + 1) {
+  background: var(--sky);
+}
+.picks button:nth-child(4n + 2) {
+  background: var(--butter);
+}
+.picks button:nth-child(4n + 3) {
+  background: var(--lilac);
+}
+.picks button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.picks svg {
+  width: 16px;
+  height: 16px;
+}
+.tip {
+  background: var(--mint);
+  padding: 18px;
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+.tip.stack {
+  gap: 10px;
+}
+.coach summary,
+.tip summary {
+  font-weight: 650;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.tip[open] summary,
+.coach details[open] summary {
+  margin-bottom: 18px;
+}
+.coach p,
+.coach label {
+  overflow-wrap: anywhere;
+}
+.coach .pill {
+  white-space: normal;
+}
+.coach .pair > * {
+  min-width: 0;
+}
+.coach .primary {
+  font-size: 16px;
 }

@@ -2,10 +2,10 @@ import { jsPDF } from 'jspdf'
 import { count, percent, fmt, byMonth, monthName } from './plan.mjs'
 export async function download(data) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4', compress: true })
-  doc.setProperties({ title: 'Passo · Il mio 2027' })
+  doc.setProperties({ title: 'Vamos 2027 · Piano personale' })
   const ink = '#0b1310',
     muted = '#465d55',
-    soft = '#edf1ef'
+    soft = ['#d4f1e2', '#ffe1cc', '#e7e0fa', '#d6eafa']
   const canvas = document.createElement('canvas'),
     ctx = canvas.getContext('2d')
   let y = 0,
@@ -58,7 +58,7 @@ export async function download(data) {
   function next() {
     if (page) doc.addPage()
     page++
-    text('Passo', 40, 45, 21, true)
+    text('Vamos 2027', 40, 45, 21, true)
     text('IL MIO 2027', 485, 44, 11, true, muted)
     doc.setDrawColor('#d2ded9').line(40, 60, 555, 60).line(40, 792, 555, 792)
     text('Piano personale  /  ' + new Date().toLocaleDateString('it-IT'), 40, 812, 10, false, muted)
@@ -72,8 +72,10 @@ export async function download(data) {
   const steps = data.goals.flatMap((g) => g.steps),
     total = count(steps)
   const user = lines(data.nick, 470, 24, true),
-    team = lines('Gruppo · ' + data.group, 470, 12)
-  doc.setFillColor(ink).roundedRect(40, y, 515, 74 + user.length * 28 + team.length * 16, 18, 18, 'F')
+    team = lines(data.group ? 'Gruppo · ' + data.group : 'Piano personale', 470, 12)
+  doc
+    .setFillColor(ink)
+    .roundedRect(40, y, 515, 74 + user.length * 28 + team.length * 16, 18, 18, 'F')
   y += 34
   for (const l of user) {
     text(l, 60, y, 24, true, '#ffffff')
@@ -112,7 +114,9 @@ export async function download(data) {
     for (const list of Object.values(byMonth(g.steps))) {
       const rows = list.map((s) => lines(s.text, 328, 11))
       room(45 + rows[0].length * 15)
-      doc.setFillColor(soft).roundedRect(40, y, 515, 25, 7, 7, 'F')
+      doc
+        .setFillColor(soft[Math.floor((Number(list[0].date.slice(5, 7)) - 1) / 3)])
+        .roundedRect(40, y, 515, 25, 7, 7, 'F')
       text(monthName(list[0].date) + ' 2027', 52, y + 17, 11, true)
       y += 32
       list.forEach((s, i) => {
@@ -140,5 +144,5 @@ export async function download(data) {
     }
     y += 30
   }
-  doc.save('Passo-2027.pdf')
+  doc.save('Vamos-2027.pdf')
 }
