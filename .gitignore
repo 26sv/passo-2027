@@ -1,0 +1,6 @@
+node_modules/
+data/
+prove/
+*.sqlite*
+.DS_Store
+.env

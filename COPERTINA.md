@@ -1,0 +1,7 @@
+# Copertina
+
+Immagine generata con lo strumento integrato ImageGen e ottimizzata per il web. La scena è illustrativa. Il file sorgente usato dal sito è `public/vetta.webp`, copiato in `dist/vetta.webp` durante la compilazione.
+
+## Prompt
+
+Use case: photorealistic-natural. A single stunning travel editorial photograph as the cover of an Italian New Year's goals planner. Vertical 4:5 image. An expansive cinematic view across the Italian Dolomites at golden hour, looking down from a lush alpine green grassy ridge into an incredible vista of serrated limestone peaks glowing peach in low sunlight, several layers of hazy muted blue-teal mountains in the distance. A single small hiker in a vivid burnt orange jacket and dark backpack with dark trousers, facing away, standing on the grass on a narrow trail on top of a dramatic sunlit promontory that projects from the right, at 62 percent across and 49 percent down the picture, their full length about 9 percent of image height. A pale sandy footpath snakes from foreground to the hiker, deep forest greens in shade over lower third. Sky clear pale powder blue with a few soft luminous wisps of cloud, no sun in frame. Serene optimistic atmosphere, rich natural tones, crisp detail and realistic textures, analog outdoor photography, expensive Italian adventure magazine. Edge to edge photo only. No graphic, no writing or letters, no watermark, no frame.

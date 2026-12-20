@@ -1,0 +1,7 @@
+*
+!server.mjs
+!src/
+src/*
+!src/plan.mjs
+!dist/
+!dist/**
